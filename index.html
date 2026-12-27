@@ -129,6 +129,7 @@
   .phase-pill,.hero-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
     background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;font-size:12.5px;font-weight:500;
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+  .phase-pill.accreting{max-width:310px;white-space:normal;text-wrap:balance;line-height:1.3;height:auto;padding-block:6px}
   .phase-dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;color:#60a5fa;box-shadow:0 0 10px currentColor;flex:none;
     transition:background .3s,color .3s}
   .hero-btn{cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
@@ -945,15 +946,14 @@
     [0,    'Inspiral & Gravitational-Wave Emission', '#60a5fa'],
     [.38,  'Tidal Disruption of the Neutron Star', '#c7e4ff'],
     [.515, 'Accretion Disk Formation', '#fda477'],
-    [.605, 'Disk matter slowly spirals into the black hole', '#fcd6a5'],
-    [.765, 'Gamma-Ray Burst', '#fbbf24']
+    [.605, 'Gamma-ray burst and matter spirals into the black hole', '#fbbf24']
   ];
   var modes = {
     bns: {duration:18, phases:bnsPhases, description:canvas.getAttribute('aria-label')},
     bbh: {duration:10, phases:bbhPhases,
       description:'Two black holes spiral together and merge. Gravitational waves ripple outward and fade as the final black hole settles.'},
     nsbh: {duration:15, phases:nsbhPhases,
-      description:'A neutron star spirals toward a black hole, emitting gravitational waves. The black hole tears the star apart. Some matter falls in immediately. An accretion disk forms, and matter gradually spirals from the disk into the black hole. Jets emerge along the poles and produce a gamma-ray burst.'}
+      description:'A neutron star spirals toward a black hole, emitting gravitational waves. The black hole tears the star apart. Some matter falls in immediately. An accretion disk forms. Polar jets produce a gamma-ray burst and matter slowly spirals from the disk into the black hole.'}
   };
   var mode = modes.bns;
   picker.value = 'bns';
@@ -1426,7 +1426,7 @@
 
   function drawMixedMerger(t,time){
     var disruption=nsbhPhases[1][0], diskStart=nsbhPhases[2][0];
-    var accretionStart=nsbhPhases[3][0], burst=nsbhPhases[4][0];
+    var accretionStart=nsbhPhases[3][0];
     var p=t/diskStart;
     drawGW(p*bnsPhases[1][0]);
     var stretch=sstep(disruption,diskStart,t);
@@ -1468,7 +1468,8 @@
     }
 
     drawAccretionDisk(bx,by,disk*(1-.65*drain),time,drain);
-    if (t>burst) drawJets(.515+(t-burst)*1.55,time);
+    // Launch the jets with the inflow, then keep them visible as the disk drains.
+    if (drain>0) drawJets(.515+.06*easeOut(drain/.15)+.145*drain*drain,time);
     // Draw the far side first so the black hole eclipses the star and stream.
     for (var layer=0;layer<2;layer++){
       ctx.globalCompositeOperation='lighter';
@@ -1496,7 +1497,10 @@
     var phases=mode.phases;
     var idx=0; for (var k=0;k<phases.length;k++) if (t>=phases[k][0]) idx=k;
     if (idx!==curPhase){ curPhase=idx;
-      if (phaseText) phaseText.textContent=phases[idx][1];
+      if (phaseText){
+        phaseText.textContent=phases[idx][1];
+        phaseText.parentElement.classList.toggle('accreting',mode===modes.nsbh && idx===3);
+      }
       if (phaseDot){ phaseDot.style.background=phases[idx][2]; phaseDot.style.color=phases[idx][2]; } }
   }
 
@@ -1531,6 +1535,14 @@
   window.addEventListener('resize', function(){ needResize=true; });
   window.addEventListener('routechange', function(){ needResize=true; });
 
+  function cycleProgress(seconds){
+    if (mode!==modes.nsbh) return (seconds/mode.duration)%1;
+    // Stretch only the shared accretion and burst stage by two playback seconds.
+    var extra=2*SPEED, start=nsbhPhases[3][0]*mode.duration, end=.97*mode.duration;
+    var local=seconds%(mode.duration+extra);
+    return (local-extra*clamp((local-start)/(end+extra-start),0,1))/mode.duration;
+  }
+
   function frame(now){
     var dt=Math.min(Math.max((now-last)/1000,0),.1); last=now;
     var onHome = !homeSec || homeSec.classList.contains('active');
@@ -1538,7 +1550,7 @@
     if (onHome && !document.hidden && (playing || needResize || redraw)){
       if (needResize){ needResize=false; resize(); }
       if (W>0 && bg){
-        var t=(elapsed/mode.duration)%1;
+        var t=cycleProgress(elapsed);
         try { render(t, elapsed); } catch(err){ /* never let a frame error break the loop */ }
         updPhase(mode!==modes.bns && t>=.97 ? 0 : t);
         redraw=false;
