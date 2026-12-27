@@ -117,8 +117,14 @@
     .hero .h-role{font-size:14px}
   }
   .hero .h-fellow{margin-top:8px;font-size:13px;color:#94a3b8;letter-spacing:.03em}
-  .merger-label{position:absolute;top:16px;right:16px;z-index:2;padding:7px 12px;border-radius:8px;
-    background:#fff;color:#000;font-size:13px;font-weight:650;line-height:1.3;pointer-events:none}
+  .merger-picker{position:absolute;top:16px;right:16px;z-index:3;max-width:calc(100% - 32px)}
+  .merger-picker select{display:block;appearance:none;-webkit-appearance:none;max-width:100%;border:0;
+    border-radius:8px;padding:9px 32px 9px 12px;background:#fff;color:#000;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:650;line-height:1.3}
+  .merger-picker::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;
+    border:solid #111;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .merger-picker select:hover{background:#e0f2fe}
+  .merger-picker select:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
   .hero-controls{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .phase-pill,.hero-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
     background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;font-size:12.5px;font-weight:500;
@@ -280,14 +286,25 @@
     .hero-text{padding:30px 24px 96px}
     .hero-scrim{background:linear-gradient(90deg,rgba(2,4,12,.9) 0%,rgba(2,4,12,.6) 55%,rgba(2,4,12,.2) 100%)}
   }
+  @media (min-width:651px) and (max-width:960px){
+    .hero-text{max-width:61%;padding:56px 0 70px 24px}
+    .hero-scrim{background:linear-gradient(90deg,rgba(2,4,12,.94),rgba(2,4,12,.68) 55%,transparent 68%)}
+  }
   @media (max-width:520px){
     .phase-pill{font-size:11px;padding:5px 10px;white-space:normal;max-width:100%;height:auto;min-height:34px;line-height:1.3;text-wrap:balance}
     .phase-dot{flex-shrink:0}
-    .hero-controls{left:12px;right:12px;bottom:12px}
+    .hero-controls{left:12px;right:12px;bottom:12px;flex-wrap:nowrap}
+    .hero-btn{flex:none;padding:0 10px}
+  }
+  @media (max-width:400px){
+    .hero{margin-inline:-10px}
+    .hero-btn{width:36px;height:36px;justify-content:center}
+    #play-label{display:none}
   }
   @media (max-width:650px){
     .hero-text{padding:24px 16px 240px}
-    .merger-label{top:auto;bottom:196px;right:12px;font-size:12px;padding:6px 10px}
+    .merger-picker{top:auto;bottom:196px;right:12px;max-width:calc(100% - 24px)}
+    .merger-picker select{padding:9px 26px 9px 9px;font-size:clamp(10px,calc(4vw - 3px),12px)}
     .hero h1{font-size:clamp(22px,6vw,28px);text-wrap:balance}
     .hero .h-role > strong{margin-top:5px}
     .hero canvas{inset:auto 0 0;height:248px}
@@ -375,9 +392,15 @@
         (the canvas script detects the missing canvas and simply does nothing; you may also delete
         the .hero-controls block, or keep the Pause/Play button — it will control the video).
       -->
-      <canvas id="bns-canvas" aria-label="Animated binary neutron star merger: inspiral, merger, remnant, gamma-ray burst and kilonova" role="img"></canvas>
+      <canvas id="merger-canvas" aria-label="Animated binary neutron star merger: inspiral, merger, remnant, gamma-ray burst and kilonova" role="img"></canvas>
       <div class="hero-scrim"></div>
-      <span class="merger-label" aria-hidden="true">Binary neutron star merger</span>
+      <div class="merger-picker">
+        <select id="merger-type" aria-label="Merger animation" aria-controls="merger-canvas" autocomplete="off">
+          <option value="bns" selected>Binary neutron star merger (BNS)</option>
+          <option value="bbh">Binary black hole merger (BBH)</option>
+          <option value="nsbh">Neutron star + black hole (NSBH)</option>
+        </select>
+      </div>
       <div class="hero-text">
         <h1>Harry Ho-Yin Ng</h1>
         <div class="h-role">
@@ -868,14 +891,15 @@
 })();
 
 /* =====================================================================
-   HERO: Binary neutron star merger animation (canvas, 0.7x speed)
-   Phases (normalized loop time t in [0,1)):
+   HERO: Binary mergers (canvas, 0.7x speed)
+   BNS phases (normalized loop time t in [0,1)):
      0.00–0.36 Inspiral & GW emission | 0.36–0.43 Merger & dynamical ejecta
      0.43–0.52 Remnant & winds | 0.52–0.66 Gamma-ray burst | 0.66–1.00 r-process & kilonova
    ===================================================================== */
 (function(){
   'use strict';
-  var canvas = document.getElementById('bns-canvas');
+  var canvas = document.getElementById('merger-canvas');
+  var picker = document.getElementById('merger-type');
   var playBtn = document.getElementById('play-btn');
   var playLabel = document.getElementById('play-label');
   var icoPause = document.getElementById('ico-pause'), icoPlay = document.getElementById('ico-play');
@@ -898,15 +922,43 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  var BASE = 18, SPEED = 0.7;                 // 18 s base loop / 0.7 = ~25.7 s per loop
+  var SPEED = 0.7;
   var TAU = Math.PI * 2;
-  var PHASES = [
+  var bnsPhases = [
     [0.00, 'Inspiral & Gravitational-Wave Emission', '#60a5fa'],
     [0.36, 'Merger & Dynamical Ejecta',              '#f8fafc'],
     [0.43, 'Post-Merger Remnant & Winds',            '#f472b6'],
     [0.52, 'Gamma-Ray Burst',                        '#fbbf24'],
     [0.66, 'r-process & Kilonova',                   '#7dd3fc']
   ];
+  var bbhPhases = [
+    [0,    'Inspiral & Gravitational-Wave Emission', '#60a5fa'],
+    [0.63, 'Merger & Peak Gravitational Waves', '#fef3c7'],
+    [0.72, 'Ringdown & Fading Gravitational Waves', '#a5b4fc']
+  ];
+  var nsbhPhases = [
+    [0,    'Inspiral & Gravitational-Wave Emission', '#60a5fa'],
+    [.38,  'Tidal Disruption of the Neutron Star', '#c7e4ff'],
+    [.515, 'Accretion Disk Formation', '#fda477'],
+    [.605, 'Disk matter slowly spirals into the black hole', '#fcd6a5'],
+    [.765, 'Gamma-Ray Burst', '#fbbf24']
+  ];
+  var modes = {
+    bns: {duration:18, phases:bnsPhases, description:canvas.getAttribute('aria-label')},
+    bbh: {duration:10, phases:bbhPhases,
+      description:'Two black holes spiral together and merge. Gravitational waves ripple outward and fade as the final black hole settles.'},
+    nsbh: {duration:15, phases:nsbhPhases,
+      description:'A neutron star spirals toward a black hole, emitting gravitational waves. The black hole tears the star apart. Some matter falls in immediately. An accretion disk forms, and matter gradually spirals from the disk into the black hole. Jets emerge along the poles and produce a gamma-ray burst.'}
+  };
+  var mode = modes.bns;
+  picker.value = 'bns';
+  picker.addEventListener('change', function(){
+    mode = modes[picker.value];
+    canvas.setAttribute('aria-label', mode.description);
+    elapsed = 0;
+    curPhase = -1;
+    redraw = true;
+  });
 
   function clamp(x,a,b){ return x < a ? a : (x > b ? b : x); }
   function sstep(a,b,x){ var t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }
@@ -983,7 +1035,7 @@
   var DOT_EJ=dot(255,150,90), DOT_WIND=dot(120,200,255), DOT_MAG=dot(170,120,255), DOT_GOLD=dot(255,190,90), DOT_BLUE=dot(130,175,255);
 
   /* ---------- geometry ---------- */
-  var W=0, H=0, DPR=1, cx=0, cy=0, S=100;
+  var W=0, H=0, DPR=1, cx=0, cy=0, S=100, stacked=false;
   var INC=1.17, cI=Math.cos(INC), sI=Math.sin(INC);
   var ROT=32*Math.PI/180, cR=Math.cos(ROT), sR=Math.sin(ROT);   // jet axis tilted 32° (top-right / bottom-left)
   var P = {sx:0, sy:0, D:0};
@@ -1047,7 +1099,8 @@
     W = rect.width; H = rect.height;
     canvas.width = Math.round(W*DPR); canvas.height = Math.round(H*DPR);
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    cx = W * (W > 760 ? 0.70 : 0.68); cy = H * 0.5;
+    stacked = canvas.offsetTop > 0;
+    cx = W * (stacked ? .5 : W < 825 ? .77 : .70); cy = H * .5;
     S = Math.min(H*0.40, W*0.24);
     buildBG();
   }
@@ -1274,12 +1327,172 @@
     ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(0,0,r*2.2,0,TAU); ctx.fill(); ctx.restore();
   }
 
+  /* ---------- BBH: same orbit, camera, star field and wave train as BNS ---------- */
+  function drawBlackHole(x,y,r,angle,distortion){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    ctx.scale(1+distortion,1/(1+distortion));
+
+    // A dark shadow edged by lensed starlight in the same cool palette as drawNS.
+    var halo=ctx.createRadialGradient(0,0,r,0,0,r*4.5);
+    halo.addColorStop(0,'rgba(200,225,255,.55)');
+    halo.addColorStop(.10,'rgba(115,170,255,.25)');
+    halo.addColorStop(.30,'rgba(90,150,255,.12)');
+    halo.addColorStop(1,'rgba(60,110,255,0)');
+    ctx.globalCompositeOperation='lighter';
+    ctx.fillStyle=halo;
+    ctx.beginPath(); ctx.arc(0,0,r*4.5,0,TAU); ctx.fill();
+
+    ctx.globalCompositeOperation='source-over';
+    var rim=ctx.createRadialGradient(0,0,r*.88,0,0,r*1.15);
+    rim.addColorStop(0,'#000107');
+    rim.addColorStop(.28,'#030612');
+    rim.addColorStop(.43,'#f5fbff');
+    rim.addColorStop(.59,'#acd4ff');
+    rim.addColorStop(1,'rgba(120,170,255,0)');
+    ctx.fillStyle=rim;
+    ctx.beginPath(); ctx.arc(0,0,r*1.15,0,TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBlackHoles(t){
+    // drawGW uses the BNS merger time. Map the BBH clock onto that timeline
+    // so the two wave arms stay synchronized with the projected binary.
+    var p=t/bbhPhases[2][0];
+    drawGW(p*bnsPhases[1][0]);
+    if (p<1){
+      orb(p);
+      var plunge=sstep(.98,1,p);
+      var distance=.5*O.a*(1-plunge);
+      proj(distance*Math.cos(O.phi),distance*Math.sin(O.phi),0);
+      // A projected overlap during inspiral is an occultation, not a merger.
+      var near=P.D<0 ? -1 : 1;
+      var dx=near*P.sx*S, dy=near*P.sy*S;
+      var size=S*(.105+.09*plunge), depth=.12*Math.abs(P.D);
+      drawBlackHole(cx-dx,cy-dy,size*(1-depth),ROT,.12*plunge);
+      drawBlackHole(cx+dx,cy+dy,size*(1+depth),ROT,.12*plunge);
+    } else {
+      // The final shadow relaxes at the quadrupole frequency of the fading waves.
+      var age=p-1;
+      var strain=.12*Math.exp(-age*12)*Math.cos(2*140*age);
+      drawBlackHole(cx,cy,S*.195,ROT,strain);
+    }
+  }
+
+  /* ---------- NSBH: a disruptive merger with a bound disk and polar jets ---------- */
+  // Keep a separate seed so the stars and the original BNS particles never change.
+  var debris=[], debrisRandom=mulberry32(274);
+  for (var n=0;n<640;n++){
+    var position=debrisRandom(), orbitRadius=.045+.69*position*position;
+    debris.push({
+      u:position, target:orbitRadius, omega:2.5*Math.pow(.43/Math.max(.21,orbitRadius),1.5),
+      scatter:debrisRandom()-.5, height:debrisRandom()-.5,
+      size:.035+.055*debrisRandom()
+    });
+  }
+
+  function drawAccretionDisk(x,y,brightness,time,drain){
+    if (brightness<=0) return;
+    ctx.save();
+    ctx.translate(x,y); ctx.rotate(ROT); ctx.scale(1,cI);
+    var diskScale=1-.25*drain;
+    ctx.scale(diskScale,diskScale);
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=brightness;
+    var disk=ctx.createRadialGradient(0,0,.16*S,0,0,.84*S);
+    disk.addColorStop(0,'rgba(255,218,142,0)');
+    disk.addColorStop(.12,'rgba(255,232,179,.9)');
+    disk.addColorStop(.33,'rgba(255,144,65,.62)');
+    disk.addColorStop(.64,'rgba(213,73,105,.30)');
+    disk.addColorStop(1,'rgba(93,68,185,0)');
+    ctx.fillStyle=disk;
+    ctx.beginPath(); ctx.arc(0,0,.84*S,0,TAU); ctx.fill();
+    // Differential rotation shears bright patches into short arcs.
+    ctx.strokeStyle='#ffce92'; ctx.lineCap='round';
+    for (var i=0;i<22;i++){
+      var r=.235+i*.021, azimuth=2.4*i+time*2.6*Math.pow(.4/r,1.5);
+      ctx.globalAlpha=brightness*(.36-.012*i);
+      ctx.lineWidth=S*(.008+.004*(i%3));
+      ctx.beginPath(); ctx.arc(0,0,r*S,azimuth,azimuth+1.3); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawMixedMerger(t,time){
+    var disruption=nsbhPhases[1][0], diskStart=nsbhPhases[2][0];
+    var accretionStart=nsbhPhases[3][0], burst=nsbhPhases[4][0];
+    var p=t/diskStart;
+    drawGW(p*bnsPhases[1][0]);
+    var stretch=sstep(disruption,diskStart,t);
+    var disk=sstep(diskStart-.025,diskStart+.11,t);
+    var accretionTime=Math.max(0,t-accretionStart)*mode.duration;
+    var drain=clamp((t-accretionStart)/(.97-accretionStart),0,1);
+
+    // Use the same inclined orbit as BNS, with the heavier body closer to
+    // the barycentre. The stream takes over before the point-particle plunge.
+    orb(Math.min(p,.965));
+    var separation=O.a, phi=O.phi;
+    proj(separation*Math.cos(phi),separation*Math.sin(phi),0);
+    var dx=P.sx*S, dy=P.sy*S, depth=P.D;
+    var bx=cx-.23*dx*(1-stretch), by=cy-.23*dy*(1-stretch);
+    var holeRadius=S*(.135+.036*stretch+.012*drain);
+    var coreRadius=S*.075*(1-sstep(.13,.93,stretch));
+    var heat=sstep(.18,.94,stretch);
+    var winding=Math.max(0,t-.965*diskStart)*mode.duration;
+
+    // The inner stream plunges into the hole. Material with more angular
+    // momentum trails behind the core and wraps into a differentially rotating disk.
+    if (stretch>0){
+      for (var i=0;i<debris.length;i++){
+        var d=debris[i], u=d.u;
+        var r=separation+(d.target-separation)*stretch+.045*d.scatter;
+        var a=phi+(1.4-6*u)*stretch*stretch+.13*d.scatter+winding*d.omega;
+        // Schematic inward drift: the inner orbits drain first. As r shrinks,
+        // integrate the increasing orbital frequency rather than jumping in phase.
+        if (accretionTime>0){
+          var drift=.065*d.omega*accretionTime;
+          if (drift>=1){ d.alpha=0; continue; }
+          r*=Math.pow(1-drift,2/3);
+          a+=(-Math.log1p(-drift)-drift)/.065;
+        }
+        proj(r*Math.cos(a),r*Math.sin(a),d.height*(.048+.085*stretch));
+        d.x=bx+P.sx*S; d.y=by+P.sy*S; d.front=P.D>0;
+        d.alpha=sstep(holeRadius/S,holeRadius/S+.06,r)*sstep(0,.3,stretch)*(.45-.27*disk);
+      }
+    }
+
+    drawAccretionDisk(bx,by,disk*(1-.65*drain),time,drain);
+    if (t>burst) drawJets(.515+(t-burst)*1.55,time);
+    // Draw the far side first so the black hole eclipses the star and stream.
+    for (var layer=0;layer<2;layer++){
+      ctx.globalCompositeOperation='lighter';
+      if (coreRadius>0 && (depth>0)===(layer===1)){
+        drawNS(bx+dx*(1-.45*stretch),by+dy*(1-.45*stretch),
+               coreRadius,Math.atan2(dy,dx),2.8*stretch);
+      }
+      if (stretch>0){
+        for (var j=0;j<debris.length;j++){
+          var particle=debris[j];
+          if (particle.front!==(layer===1) || particle.alpha<=0) continue;
+          var size=particle.size*S;
+          ctx.globalAlpha=particle.alpha;
+          var sprite=particle.u>heat ? DOT_BLUE : (particle.u<.64 ? DOT_GOLD : DOT_EJ);
+          ctx.drawImage(sprite,particle.x-size/2,particle.y-size/2,size,size);
+        }
+      }
+      ctx.globalAlpha=1;
+      if (!layer) drawBlackHole(bx,by,holeRadius,ROT,0);
+    }
+  }
+
   var curPhase=-1;
   function updPhase(t){
-    var idx=0; for (var k=0;k<PHASES.length;k++) if (t>=PHASES[k][0]) idx=k;
+    var phases=mode.phases;
+    var idx=0; for (var k=0;k<phases.length;k++) if (t>=phases[k][0]) idx=k;
     if (idx!==curPhase){ curPhase=idx;
-      if (phaseText) phaseText.textContent=PHASES[idx][1];
-      if (phaseDot){ phaseDot.style.background=PHASES[idx][2]; phaseDot.style.color=PHASES[idx][2]; } }
+      if (phaseText) phaseText.textContent=phases[idx][1];
+      if (phaseDot){ phaseDot.style.background=phases[idx][2]; phaseDot.style.color=phases[idx][2]; } }
   }
 
   function render(t,time){
@@ -1290,13 +1503,25 @@
     for (var i=0;i<twk.length;i++){ var s=twk[i]; ctx.globalAlpha=.25+.55*(.5+.5*Math.sin(time*s.f+s.ph));
       ctx.beginPath(); ctx.arc(s.x,s.y,s.s,0,TAU); ctx.fill(); }
     ctx.globalAlpha=1;
-    drawGW(t); drawInspiral(t); drawEjecta(t); drawRemnant(t,time); drawWinds(t,time);
-    drawKilonova(t,time); drawJets(t,time); drawFlash(t);
+    if (mode!==modes.bns){
+      // Fade through the star field before the next inspiral.
+      var fade = sstep(.94,.97,t);
+      var loopTime = t < .97 ? t : t-1;
+      if (mode===modes.nsbh) drawMixedMerger(loopTime,time);
+      else drawBlackHoles(loopTime);
+      if (fade > 0){
+        ctx.globalAlpha=fade*(1-sstep(.97,1,t));
+        ctx.drawImage(bg,0,0,W,H);
+      }
+    } else {
+      drawGW(t); drawInspiral(t); drawEjecta(t); drawRemnant(t,time); drawWinds(t,time);
+      drawKilonova(t,time); drawJets(t,time); drawFlash(t);
+    }
     ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
   }
 
   var homeSec=document.getElementById('home');
-  var elapsed=0, last=performance.now(), needResize=true;
+  var elapsed=0, last=performance.now(), needResize=true, redraw=true;
   if (window.ResizeObserver) new ResizeObserver(function(){ needResize=true; }).observe(canvas);
   window.addEventListener('resize', function(){ needResize=true; });
   window.addEventListener('routechange', function(){ needResize=true; });
@@ -1305,12 +1530,13 @@
     var dt=Math.min(Math.max((now-last)/1000,0),.1); last=now;
     var onHome = !homeSec || homeSec.classList.contains('active');
     if (playing && onHome && !document.hidden) elapsed += dt*SPEED;   // animation clock at 0.7x
-    if (onHome){
+    if (onHome && !document.hidden && (playing || needResize || redraw)){
       if (needResize){ needResize=false; resize(); }
       if (W>0 && bg){
-        var t=(elapsed/BASE)%1;
+        var t=(elapsed/mode.duration)%1;
         try { render(t, elapsed); } catch(err){ /* never let a frame error break the loop */ }
-        updPhase(t);
+        updPhase(mode!==modes.bns && t>=.97 ? 0 : t);
+        redraw=false;
       }
     }
     requestAnimationFrame(frame);
