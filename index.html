@@ -310,6 +310,11 @@
     .hero canvas{inset:auto 0 0;height:248px}
     .hero-scrim{background:linear-gradient(0deg,transparent 165px,#02040c 248px)}
   }
+  @media (max-width:360px){
+    .merger-picker{right:6px;max-width:calc(100% - 12px)}
+    .merger-picker select{padding-inline:6px 20px;font-size:10px;letter-spacing:-.02em}
+    .merger-picker::after{right:8px}
+  }
 </style>
 </head>
 <body>
@@ -398,7 +403,7 @@
         <select id="merger-type" aria-label="Merger animation" aria-controls="merger-canvas" autocomplete="off">
           <option value="bns" selected>Binary neutron star merger (BNS)</option>
           <option value="bbh">Binary black hole merger (BBH)</option>
-          <option value="nsbh">Neutron star + black hole (NSBH)</option>
+          <option value="nsbh">Neutron star–black hole merger (NSBH)</option>
         </select>
       </div>
       <div class="hero-text">
