@@ -95,7 +95,6 @@
   .card p:last-child{margin-bottom:0}
   .page-head{margin:8px 0 4px}
   .page-head h1{margin:0;font-size:30px;letter-spacing:-.02em}
-  .page-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
 
   /* ================= Hero ================= */
   .hero{position:relative;min-height:310px;border-radius:20px;overflow:hidden;background:#02040c;
@@ -180,6 +179,8 @@
   .rb-figs:has(> :nth-child(3)) img{max-height:205px}
   .rb-fig figcaption{font-size:13px;color:#475569;margin-top:8px;line-height:1.5}
   .rb-fig figcaption a{display:block;margin-top:4px;color:var(--c);text-decoration:none;font-weight:500}
+  .figure-description .math{white-space:nowrap;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.08em}
+  .figure-description .math sub{font-size:.76em;line-height:0}
   .rb-fig figcaption a:hover{text-decoration:underline}
   .rb-fig figcaption a::after{content:"\00a0↗"}
   .rb-fig figcaption a{color:color-mix(in srgb,var(--c) 76%,var(--ink))}
@@ -224,7 +225,7 @@
   }
 
   /* ================= Publications ================= */
-  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;
     box-shadow:0 1px 2px rgba(15,23,42,.04);transition:box-shadow .2s,transform .2s}
   .pcard:hover{box-shadow:0 14px 30px rgba(15,23,42,.08);transform:translateY(-2px)}
@@ -453,35 +454,34 @@
               <div><h3 id="numerical-relativity-title">Numerical Relativity &amp; Gravitational Waves</h3>
               <p class="r-kw">Nature of spacetime · Extreme gravity · Ripples of spacetime</p></div>
             </div>
-            <p class="rb-p"><span class="rb-tag">Background</span>How does spacetime behave when gravity is strong enough to form a black hole? In Einstein’s theory of general relativity, matter and energy curve spacetime, and that curvature guides the motion of matter. As black holes or neutron stars spiral together, they emit <strong>gravitational waves</strong>. These ripples in spacetime carry information about the objects and the gravity that binds them.</p>
-            <p class="rb-p"><span class="rb-tag">Physics</span>Near merger, gravity is so strong and spacetime changes so rapidly that simple approximations break down. <strong>Numerical relativity</strong> uses computers to solve Einstein’s nonlinear equations step by step. By tracking how spacetime and matter evolve together, simulations can predict whether two merging neutron stars collapse directly into a black hole or form a rapidly rotating star.</p>
-            <p class="rb-p">Simulations also predict the <strong>waveform</strong>, the pattern of stretching and squeezing that a gravitational wave detector measures as the waves pass through Earth.</p>
-            <p class="rb-p"><span class="rb-tag">Impact</span>Comparing predicted and observed waveforms helps measure the masses and spins of the orbiting objects. After two black holes merge, the distorted spacetime around the new black hole settles in a series of fading oscillations. The frequencies and decay times of this <strong>ringdown</strong> test whether the geometry agrees with the Kerr solution for a rotating black hole of the measured mass and spin.</p>
-            <p class="rb-p">For neutron stars, tidal forces stretch each star and shift the timing of the waves. The size of that shift helps constrain stellar radii and the <strong>equation of state</strong>, which describes how matter responds to compression at densities beyond those inside atomic nuclei.</p>
+            <p class="rb-p"><span class="rb-tag">Background</span>Orbiting black holes or neutron stars lose energy through <strong>gravitational waves</strong>, ripples in spacetime. Their orbit shrinks and speeds up, raising the wave frequency.</p>
+            <p class="rb-p"><span class="rb-tag">Physics</span>Near merger, simple approximations fail. <strong>Numerical relativity</strong> solves Einstein’s nonlinear equations to predict the evolving spacetime and gravitational <strong>waveform</strong>. For merging neutron stars, modeling the fluid alongside spacetime reveals whether a black hole forms promptly or a rapidly rotating star survives.</p>
+            <p class="rb-p"><span class="rb-tag">Impact</span>Comparing predicted and observed gravitational waves constrains the masses and spins of compact objects and tests <strong>general relativity</strong> in the strong-field regime. As a newly formed black hole settles, spacetime oscillates. We can test whether the frequencies and decay times of this <strong>ringdown</strong> match the Kerr prediction for the black hole’s mass and spin.</p>
+            <p class="rb-p">At a given mass, a neutron star’s radius and response to tides depend on how strongly dense nuclear matter resists compression. Tidal deformation speeds up the inspiral, so the timing of the waves constrains the star’s radius and the <strong>equation of state</strong> of nuclear matter.</p>
           </div>
           <div class="rb-figs">
             <figure class="rb-fig">
               <button type="button" class="rb-zoom" aria-label="Enlarge figure: Two neutron stars during inspiral, with density contours over maps of temperature and muon fraction.">
                 <img src="./figs/home_gw_inspiral.png" width="769" height="769" alt="Two neutron stars during inspiral, with density contours over maps of temperature and muon fraction." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">During the <strong>inspiral phase of a neutron star merger</strong>, the two stars draw closer as gravitational waves carry energy away. The left half of this simulation shows temperature, the right half shows the muon fraction, and cyan lines connect points of equal density.</span>
-                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Musolino, C., Tootle, S. D., &amp; Rezzolla, L. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;6</a>
+              <figcaption><span class="figure-description">During the inspiral of two neutron stars, gravitational waves carry away orbital energy and angular momentum, drawing the stars closer together. The left half shows temperature and the right half shows the muon fraction. The cyan lines are density contours.</span>
+                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;6</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Gravitational waves from a neutron star merger at three grid resolutions agree closely during inspiral.">
-                <img src="./figs/home_gw_grace.png" width="1642" height="860" alt="Gravitational waves from a neutron star merger at three grid resolutions agree closely during inspiral." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Plus polarization of the dominant (2, 2) gravitational-wave mode during binary neutron star inspiral, merger and postmerger at low, medium and high grid resolutions.">
+                <img src="./figs/home_gw_grace.png" width="1642" height="860" alt="Plus polarization of the dominant (2, 2) gravitational-wave mode during binary neutron star inspiral, merger and postmerger at low, medium and high grid resolutions." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">Gravitational waves from two merging neutron stars oscillate faster as the orbit shrinks. The three curves, calculated with the GRACE code at different grid resolutions, agree closely during inspiral and begin to differ after merger.</span>
-                <a href="https://arxiv.org/abs/2607.09854" target="_blank" rel="noopener">Musolino, C., Ecker, C., Topolski, K., Cassing, M., Miler, K., <b>Ng, H. H. Y.</b>, Pierre, K., Most, E. R., &amp; Rezzolla, L. (2026), arXiv:2607.09854, Fig.&nbsp;9</a>
+              <figcaption><span class="figure-description">The curves show gravitational waves from a binary neutron star system through inspiral, merger and postmerger at three grid resolutions. The dominant quadrupole mode <span class="math">(ℓ, <i>m</i>) = (2, 2)</span> oscillates twice per orbit during inspiral. The plotted plus polarization (<span class="math"><i>h</i><sub>+</sub></span>) alternately stretches and squeezes space along two perpendicular axes.</span>
+                <a href="https://doi.org/10.1103/yq78-m749" target="_blank" rel="noopener">Musolino, C., …, <b>Ng, H. H. Y.</b>, et al. (2026), <i>Phys. Rev. D</i> (accepted), Fig.&nbsp;9</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Mass-scaled neutron star oscillation and merger frequencies decrease with increasing tidal coupling.">
-                <img src="./figs/home_gw_fmode.png" width="1400" height="1056" alt="Mass-scaled neutron star oscillation and merger frequencies decrease with increasing tidal coupling." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Gravitational-wave frequencies at peak amplitude and quadrupolar f-mode frequencies versus stellar mass for five equations of state.">
+                <img src="./figs/home_gw_fmode_fig1.png" width="1575" height="1195" alt="Gravitational-wave frequencies at peak amplitude and quadrupolar f-mode frequencies versus stellar mass for five equations of state." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">How easily a neutron star deforms affects how fast it vibrates. As the tidal coupling (κ<sub>2</sub><sup>T</sup>) increases, the mass-scaled <i>f</i>-mode frequency and the gravitational-wave frequency at merger both decrease.</span>
-                <a href="https://arxiv.org/abs/2012.08263" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Cheong, P. C.-K., Lin, L.-M., &amp; Li, T. G. F. (2021), <i>ApJ</i> 915, 108, Fig.&nbsp;2</a>
+              <figcaption><span class="figure-description">For equal-mass neutron star binaries, the gravitational-wave frequency at peak amplitude (<span class="math"><i>f</i><sub>max</sub></span>, star symbols) closely matches the quadrupolar <i>f</i>-mode frequency (<span class="math"><i>f</i><sub>2<i>f</i></sub></span>, solid lines) of an isolated neutron star of the same mass. The lower panel shows the percentage difference (<span class="math"><i>δ</i></span>).</span>
+                <a href="https://arxiv.org/abs/2012.08263" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2021), <i>ApJ</i> 915, 108, Fig.&nbsp;1</a>
               </figcaption>
             </figure>
           </div>
@@ -495,37 +495,36 @@
               <div><h3 id="magnetohydrodynamics-title">Magnetohydrodynamics &amp; Relativistic Plasmas</h3>
               <p class="r-kw">Magnetic dynamos · Plasma instabilities · Gamma-ray bursts</p></div>
             </div>
-            <p class="rb-p"><span class="rb-tag">Background</span>How can matter falling toward a black hole help launch a jet that travels outward at nearly the speed of light? Much of the matter around black holes and neutron stars is <strong>plasma</strong>, an electrically conducting gas of charged particles. Its motion stretches magnetic fields, which in turn redirect the flow. <strong>Magnetohydrodynamics (MHD)</strong> describes how the fluid and the field evolve together.</p>
-            <p class="rb-p"><span class="rb-tag">Physics</span>When two neutron stars touch, layers of fluid slide past one another. The <strong>Kelvin–Helmholtz instability (KHI)</strong> rolls small ripples along their boundary into vortices. These vortices stretch and fold magnetic field lines, rapidly strengthening the field.</p>
-            <p class="rb-p">In an accretion disk, the inner layers orbit faster than the outer ones. Magnetic tension links neighboring layers and transfers angular momentum outward. The layers drift farther apart, amplifying small disturbances. This <strong>magnetorotational instability (MRI)</strong> drives turbulence that can sustain an <strong>α–Ω dynamo</strong>. Differential rotation winds the field around the axis (Ω), and turbulence regenerates the field threading the disk (α).</p>
-            <p class="rb-p">Inside a merger remnant, the rotation rate can increase outward, suppressing the usual MRI. The proposed <strong>Tayler–Spruit (TS) dynamo</strong> offers another way to sustain the field. A tightly wound field can buckle sideways, regenerating a component that rotation can wind up again.</p>
-            <p class="rb-p">Near the surface, magnetic pressure can make plasma buoyant. The <strong>Parker instability</strong> allows magnetic loops to rise. As field lines reconnect, they can release energy in flares.</p>
-            <p class="rb-p"><span class="rb-tag">Impact</span>Large-scale magnetic fields can channel rotational energy into jets that power short <strong>gamma-ray bursts</strong>. In the neutron star merger GW170817, gamma rays arrived about 1.7 seconds after the gravitational waves. That delay helps constrain how quickly a jet can form, cross the surrounding debris, and produce gamma rays.</p>
-            <p class="rb-p">Rapid changes in a burst’s brightness could reflect repeated releases of magnetic energy. X-ray flares minutes or hours later help test how long the remnant or its disk can continue to power the outflow.</p>
+            <p class="rb-p"><span class="rb-tag">Background</span>How do neutron star mergers launch jets at nearly the speed of light? <strong>Magnetohydrodynamics (MHD)</strong> describes how magnetic fields interact with <strong>plasma</strong>, a gas of charged particles. MHD instabilities and dynamos can amplify magnetic fields and change their topology — how field lines connect. Magnetic forces can then redistribute angular momentum, steer accreting matter and launch jets.</p>
+            <p class="rb-p"><span class="rb-tag">Physics</span>As the stars’ surfaces slide past each other, the <strong>Kelvin–Helmholtz instability (KHI)</strong> creates vortices that stretch and amplify magnetic fields.</p>
+            <p class="rb-p">In accretion disks, magnetic tension links faster inner orbits to slower outer ones, driving the <strong>magnetorotational instability (MRI)</strong>. The resulting turbulence carries angular momentum outward, letting matter spiral inward. It can also sustain an <strong>α–Ω dynamo</strong>. Differential rotation winds the field around the axis (Ω), while turbulence regenerates the field threading the disk (α).</p>
+            <p class="rb-p">Where angular velocity increases outward in the remnant, the usual MRI is suppressed. In the proposed <strong>Tayler–Spruit (TS) dynamo</strong>, kinks in the wound field regenerate a radial field for differential rotation to wind up again.</p>
+            <p class="rb-p">The <strong>Parker instability</strong> lets buoyant magnetic loops rise to the surface, where reconnection can power flares.</p>
+            <p class="rb-p"><span class="rb-tag">Impact</span>Large-scale magnetic fields can tap the spin of a neutron star or black hole to drive a jet. Energy released in the jet can power a short <strong>gamma-ray burst</strong>. In GW170817, gamma rays arrived 1.7 seconds after merger, constraining how quickly a jet could launch, break through the merger ejecta and radiate. Rapid flickering may trace magnetic energy release. Later X-ray flares may signal renewed activity in the remnant or disk.</p>
           </div>
           <div class="rb-figs">
             <figure class="rb-fig">
               <button type="button" class="rb-zoom" aria-label="Enlarge figure: Electromagnetic energy during a neutron star merger for four orientations of the stellar spins.">
                 <img src="./figs/home_mhd_spin_fig1.png" width="2582" height="940" alt="Electromagnetic energy during a neutron star merger for four orientations of the stellar spins." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">The spin of each neutron star affects magnetic field amplification at merger. Electromagnetic energy grows most when both stars spin against the direction of their orbit (green) and least when both spin with it (blue).</span>
-                <a href="https://arxiv.org/abs/2601.15650" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Jiang, J.-L., &amp; Rezzolla, L. (2026), <i>ApJL</i> 1008, L40, Fig.&nbsp;1</a>
+              <figcaption><span class="figure-description">Neutron star spin changes the shear at contact and thus magnetic field amplification by the Kelvin–Helmholtz instability (KHI). IR denotes an irrotational binary. Relative to the orbital angular momentum, UU has two aligned spins, DD has two anti-aligned spins, and DU has one of each. The final electromagnetic energy is highest in DD and lowest in UU.</span>
+                <a href="https://arxiv.org/abs/2601.15650" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2026), <i>ApJL</i> 1008, L40, Fig.&nbsp;1</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
               <button type="button" class="rb-zoom" aria-label="Enlarge figure: Magnetic field lines above the pole of a neutron star merger remnant in a Tayler–Spruit dynamo simulation.">
                 <img src="./figs/home_mhd_ts_fig7.png" width="789" height="792" alt="Magnetic field lines above the pole of a neutron star merger remnant in a Tayler–Spruit dynamo simulation." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">After two neutron stars merge, the magnetic field of the surviving star extends into the plasma above its pole. Colors show field strength, and arrows trace the field in a slice through the rotation axis. This simulation includes the Tayler–Spruit dynamo.</span>
-                <a href="https://arxiv.org/abs/2607.28556" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, &amp; Most, E. R. (2026), <i>ApJL</i> 1010, L42, Fig.&nbsp;7</a>
+              <figcaption><span class="figure-description">In a long-lived binary neutron star merger remnant, the Tayler–Spruit dynamo amplifies the magnetic field. Over time, the field becomes coherent on larger scales. Colors show field strength, arrows trace magnetic field lines, and cyan curves mark density contours.</span>
+                <a href="https://arxiv.org/abs/2607.28556" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2026), <i>ApJL</i> 1010, L42, Fig.&nbsp;7</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
               <button type="button" class="rb-zoom" aria-label="Enlarge figure: Ratio of magnetic pressure to gas pressure above a neutron star merger remnant for two initial magnetic field strengths.">
                 <img src="./figs/home_mhd_jet_jiang25.png" width="855" height="948" alt="Ratio of magnetic pressure to gas pressure above a neutron star merger remnant for two initial magnetic field strengths." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">Above a neutron star merger remnant, magnetic pressure exceeds gas pressure in the narrow red regions. These channels can guide outflows along the rotation axis in simulations with both a weaker (left) and a stronger (right) initial field.</span>
-                <a href="https://doi.org/10.1103/PhysRevD.111.103043" target="_blank" rel="noopener">Jiang, J.-L., <b>Ng, H. H. Y.</b>, Chabanov, M., &amp; Rezzolla, L. (2025), <i>Phys. Rev. D</i> 111, 103043, Fig.&nbsp;9</a>
+              <figcaption><span class="figure-description">The Parker instability lifts buoyant magnetic loops to the surface of the neutron star merger remnant. The resulting flares can drive magnetized relativistic outflows along the rotation axis.</span>
+                <a href="https://doi.org/10.1103/PhysRevD.111.103043" target="_blank" rel="noopener">Jiang, J.-L., <b>Ng, H. H. Y.</b>, et al. (2025), <i>Phys. Rev. D</i> 111, 103043, Fig.&nbsp;9</a>
               </figcaption>
             </figure>
           </div>
@@ -539,36 +538,35 @@
               <div><h3 id="neutrinos-title">Neutrino &amp; Astroparticle Physics</h3>
               <p class="r-kw">Weak interactions · Neutrino transport · Flavor conversion</p></div>
             </div>
-            <p class="rb-p"><span class="rb-tag">Background</span>How can particles that pass almost unhindered through Earth help a massive star explode? When a stellar core collapses or two neutron stars merge, matter becomes so dense that even <strong>neutrinos</strong> can scatter many times before escaping. They carry energy out of the hottest regions and deposit some of it in cooler matter farther out.</p>
-            <p class="rb-p"><span class="rb-tag">Physics</span>Neutrinos come in three <strong>flavors</strong> named for their charged partners, the electron, muon, and tau. The weak interaction governs how each flavor is produced, scattered, and absorbed. In hot, dense matter, muons can become abundant enough to open up new channels for neutrino emission and absorption.</p>
-            <p class="rb-p">The <strong>Boltzmann transport equation</strong> tracks how many neutrinos travel in each direction at each energy as they move through matter. The angle between two streams of neutrinos affects how strongly they interact with one another.</p>
-            <p class="rb-p">Neutrinos can also change flavor as they travel. In a dense neutrino gas, the quantum evolution of each neutrino depends on the others. Under some conditions, a small disturbance can grow rapidly and lead to collective <strong>flavor conversion</strong>. Even collisions with matter can drive this growth.</p>
-            <p class="rb-p"><span class="rb-tag">Impact</span>In a collapsing star, neutrino heating can revive a stalled shock and help drive a supernova explosion. The energies and arrival times of neutrinos from a nearby supernova can reveal how quickly the newborn neutron star cools.</p>
-            <p class="rb-p">In merger debris, absorbing an electron neutrino turns a neutron into a proton. Absorbing an electron antineutrino does the reverse. Changes in flavor can therefore alter how many neutrons remain available to build heavy nuclei.</p>
+            <p class="rb-p"><span class="rb-tag">Background</span>Most <strong>neutrinos</strong> cross Earth unhindered. In collapsing stars and neutron star mergers, neutrino emission cools the core, while absorption reheats surrounding matter and changes its composition. For example, when a neutron absorbs an electron neutrino, it becomes a proton and emits an electron. Neutrino heating can help determine whether a collapsing star explodes and how energetic the supernova is.</p>
+            <p class="rb-p"><span class="rb-tag">Physics</span>Neutrinos come in three <strong>flavors</strong> — electron, muon and tau. The weak interaction governs their emission, scattering and absorption. In hot, dense matter, muons open additional reaction channels for muon neutrinos.</p>
+            <p class="rb-p">The <strong>Boltzmann transport equation</strong> tracks neutrino energies and directions. In dense neutrino gases, the angle between streams affects how strongly neutrinos influence each other’s quantum evolution. This interaction can drive collective <strong>flavor conversion</strong>. Collisions with matter can also amplify flavor disturbances.</p>
+            <p class="rb-p"><span class="rb-tag">Impact</span>Neutrino heating behind a stalled supernova shock can revive it and drive the explosion. The energies and arrival times of neutrinos from a nearby supernova trace how the newborn neutron star cools.</p>
+            <p class="rb-p">In merger ejecta, electron neutrinos deplete the neutron supply, while electron antineutrinos replenish it by converting protons into neutrons. Flavor conversion can shift this balance and change which heavy nuclei form.</p>
           </div>
           <div class="rb-figs">
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Neutrino luminosity after a neutron star merger in simulations with three and five neutrino species.">
-                <img src="./figs/home_nu_luminosity.png" width="1015" height="625" alt="Neutrino luminosity after a neutron star merger in simulations with three and five neutrino species." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Neutrino luminosity after merger for the three-neutrino-flavor model with muons (solid lines) and the two-neutrino-flavor model without muons (dashed lines).">
+                <img src="./figs/home_nu_luminosity.png" width="1015" height="625" alt="Neutrino luminosity after merger for the three-neutrino-flavor model with muons (solid lines) and the two-neutrino-flavor model without muons (dashed lines)." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">Neutrinos cool the remnant of a neutron star merger. The black curves show how much energy they carry away each second. After the peak, this power falls faster when the model includes reactions involving muons (solid) than when it omits them (dashed).</span>
-                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Musolino, C., Tootle, S. D., &amp; Rezzolla, L. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;1</a>
+              <figcaption><span class="figure-description">The black curves show the total neutrino luminosity (<span class="math"><i>L</i><sub>ν</sub></span>) of a neutron star merger remnant. After the peak, it falls faster in the three-neutrino-flavor model with muons (solid) than in the two-neutrino-flavor model without muons (dashed).</span>
+                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;1</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
               <button type="button" class="rb-zoom" aria-label="Enlarge figure: Two crossing beams in M1 and Boltzmann neutrino transport.">
                 <img src="./figs/home_nu_crossing_beams.png" width="882" height="873" alt="Two beams entering from the left merge into one broad stream in M1 (top) and cross to form an X in the Boltzmann calculation (bottom)." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">In this test of neutrino transport, two beams should pass through each other without interacting. The M1 approximation (top) merges them into one broad stream. The Boltzmann calculation (bottom) preserves both directions, producing the expected X.</span>
-                <a href="https://arxiv.org/abs/2609.31611" target="_blank" rel="noopener">Offermans, A., <b>Ng, H. H. Y.</b>, Cheong, P. C.-K., Mezzacappa, A., &amp; Li, T. G. F. (2026), arXiv:2609.31611, Fig.&nbsp;23</a>
+              <figcaption><span class="figure-description">Our new general-relativistic Boltzmann solver (bottom) tracks the radiation distribution function separately for each propagation direction. The two beams therefore cross without deflecting. The M1 moment scheme (top) loses this directional information and merges the beams into a single stream.</span>
+                <a href="https://arxiv.org/abs/2609.31611" target="_blank" rel="noopener">Offermans, A., <b>Ng, H. H. Y.</b>, et al. (2026), arXiv:2609.31611, Fig.&nbsp;23</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Growth rate of the electron–tau collisional flavor instability inside a neutron star merger remnant.">
-                <img src="./figs/home_nu_cfi_fig3.png" width="890" height="936" alt="Growth rate of the electron–tau collisional flavor instability inside a neutron star merger remnant." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Growth rate of the electron–tau collisional flavor instability in a three-neutrino-flavor simulation of a neutron star merger remnant.">
+                <img src="./figs/home_nu_cfi_fig3.png" width="890" height="936" alt="Growth rate of the electron–tau collisional flavor instability in a three-neutrino-flavor simulation of a neutron star merger remnant." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">In the remnant of a neutron star merger, collisions can amplify small disturbances in neutrino flavor. Colors show how fast this <strong>collisional flavor instability</strong> grows for electron and tau neutrinos. Growth is weak inside the green dashed curve, where neutrinos are trapped.</span>
-                <a href="https://arxiv.org/abs/2610.36486" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Liu, J., Offermans, A., Yamada, S., Most, E. R., &amp; Rezzolla, L. (2026), arXiv:2610.36486, Fig.&nbsp;3</a>
+              <figcaption><span class="figure-description">In our three-neutrino-flavor simulation of a neutron star merger remnant, the collisional flavor instability (CFI) can enhance mixing between electron and tau neutrinos (<span class="math"><i>ν</i><sub>e</sub></span> and <span class="math"><i>ν</i><sub>τ</sub></span>). The colors show how rapidly the instability grows.</span>
+                <a href="https://arxiv.org/abs/2610.36486" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2026), arXiv:2610.36486, Fig.&nbsp;3</a>
               </figcaption>
             </figure>
           </div>
@@ -582,27 +580,27 @@
               <div><h3 id="nucleosynthesis-title">Nucleosynthesis &amp; Kilonovae</h3>
               <p class="r-kw">Neutron capture · Heavy elements · Radioactive decay</p></div>
             </div>
-            <p class="rb-p"><span class="rb-tag">Background</span>Where did the gold and platinum in the Solar System come from? Making these elements requires a large supply of free neutrons. Such conditions arise in matter ejected when two neutron stars merge or when a black hole tears a neutron star apart.</p>
-            <p class="rb-p"><span class="rb-tag">Physics</span>In the expanding debris, atomic nuclei can capture many neutrons before they have time to decay. In <strong>beta decay</strong>, a neutron in the nucleus turns into a proton, changing one element into another. This sequence of captures and decays builds heavy elements through the <strong>rapid neutron-capture process</strong>, or <i>r</i>-process.</p>
-            <p class="rb-p">The more neutrons available to each nucleus, the heavier it can grow. Matter torn away by tides can escape quickly, while slower winds from the disk may absorb more neutrinos. This changes the neutron supply, so different parts of the same outflow can make different elements.</p>
-            <p class="rb-p"><span class="rb-tag">Impact</span>Radioactive decay heats the expanding debris and powers a <strong>kilonova</strong>, a glow that evolves over days to weeks. Heavy elements called lanthanides absorb visible light efficiently, so debris rich in lanthanides tends to shine more strongly in the infrared.</p>
-            <p class="rb-p">A kilonova’s brightness and color tell us about the mass and composition of the debris. Gravitational waves tell us how often mergers occur. Together, these measurements help estimate how much of the Galaxy’s gold and platinum came from mergers.</p>
+            <p class="rb-p"><span class="rb-tag">Background</span>Where did the Solar System’s gold and platinum come from? Supernovae and compact binary mergers eject matter in which nuclear reactions build new elements, a process called <strong>nucleosynthesis</strong>. Gold and platinum can form in neutron-rich outflows from merging neutron stars or a neutron star torn apart by a black hole. Rare supernovae powered by rapid rotation and strong magnetic fields may also contribute.</p>
+            <p class="rb-p"><span class="rb-tag">Physics</span>In the <strong>rapid neutron-capture process</strong> (<i>r</i>-process), nuclei capture neutrons faster than they undergo <strong>beta-minus decay</strong>. Each decay turns a neutron into a proton, changing the element. More neutrons per seed nucleus allow heavier elements to form.</p>
+            <p class="rb-p">In mergers, slow disk winds can absorb more neutrinos and antineutrinos than matter stripped away rapidly by tides. This changes the neutron-to-proton ratio and thus which elements form.</p>
+            <p class="rb-p"><span class="rb-tag">Impact</span>The <strong>radioactive decay of <i>r</i>-process nuclei</strong> releases particles and gamma rays that deposit part of their energy as heat in the expanding merger ejecta. This hot material emits visible and infrared light for days to weeks, producing a <strong>kilonova</strong>.</p>
+            <p class="rb-p">Lanthanides trap visible light, shifting the glow toward the infrared. A kilonova’s color and brightness help constrain the mass and composition of the ejecta. Combining these estimates with merger rates inferred from gravitational waves helps quantify how much of our galaxy’s gold and platinum came from mergers.</p>
           </div>
           <div class="rb-figs">
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Predicted nuclear abundances in neutron star merger debris with and without muon reactions, compared with Solar System abundances.">
-                <img src="./figs/home_nuc_abundances.png" width="1496" height="1272" alt="Predicted nuclear abundances in neutron star merger debris with and without muon reactions, compared with Solar System abundances." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Nuclear abundances versus mass number for three-neutrino-flavor transport with muons (red) and two-neutrino-flavor transport without muons (blue), compared with Solar System abundances (black dots).">
+                <img src="./figs/home_nuc_abundances.png" width="1496" height="1272" alt="Nuclear abundances versus mass number for three-neutrino-flavor transport with muons (red) and two-neutrino-flavor transport without muons (blue), compared with Solar System abundances (black dots)." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">Which nuclei form in the debris of a neutron star merger? For the SFHo model of dense matter, including muon reactions (red) produces more lanthanides and fewer light <i>r</i>-process nuclei than the simpler model (blue). Black dots show the Solar System pattern.</span>
-                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, Musolino, C., Tootle, S. D., &amp; Rezzolla, L. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;5</a>
+              <figcaption><span class="figure-description">For the SFHo equation of state, the three-neutrino-flavor model with muons (red) predicts more lanthanides and fewer light <i>r</i>-process nuclei than the two-neutrino-flavor model without muons (blue). Black dots show the Solar System <i>r</i>-process abundances.</span>
+                <a href="https://arxiv.org/abs/2411.19178" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2025), <i>ApJL</i> 985, L36, Fig.&nbsp;5</a>
               </figcaption>
             </figure>
             <figure class="rb-fig">
-              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Fraction of ejected mass by electron fraction in four simulations of a neutron star merger remnant.">
-                <img src="./figs/home_nuc_ejecta_ye.png" width="876" height="748" alt="Fraction of ejected mass by electron fraction in four simulations of a neutron star merger remnant." loading="lazy">
+              <button type="button" class="rb-zoom" aria-label="Enlarge figure: Electron fraction distribution in ejecta from a long-lived binary neutron star merger remnant. The three dynamo models extend to lower electron fractions than the model without the dynamo.">
+                <img src="./figs/home_nuc_ejecta_ye.png?v=2" width="1166" height="980" alt="Electron fraction distribution in ejecta from a long-lived binary neutron star merger remnant. The three dynamo models extend to lower electron fractions than the model without the dynamo." loading="lazy">
               </button>
-              <figcaption><span class="figure-description">In debris from a neutron star merger, a lower electron fraction (<i>Y</i><sub>e</sub>) means more neutrons per proton. The curves show the share of ejected mass in each range of <i>Y</i><sub>e</sub> for four different strengths of the Tayler–Spruit dynamo.</span>
-                <a href="https://arxiv.org/abs/2607.28556" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, &amp; Most, E. R. (2026), <i>ApJL</i> 1010, L42, Fig.&nbsp;9</a>
+              <figcaption><span class="figure-description">A long-lived binary neutron star merger remnant ejects more neutron-rich matter when the Tayler–Spruit dynamo operates. The distribution extends to lower electron fractions (<span class="math"><i>Y</i><sub>e</sub></span>) than in the model without the dynamo (<span class="math"><i>ξ</i><sub>TS</sub> = 0</span>). Omitting the dynamo may therefore underestimate the yield of heavy <i>r</i>-process elements.</span>
+                <a href="https://arxiv.org/abs/2607.28556" target="_blank" rel="noopener"><b>Ng, H. H. Y.</b>, et al. (2026), <i>ApJL</i> 1010, L42, Fig.&nbsp;9</a>
               </figcaption>
             </figure>
           </div>
@@ -624,25 +622,22 @@
   <section class="page" id="publications" aria-label="Publications">
     <div class="page-head">
       <h1>Publications</h1>
-      <p>Four selected papers on the physics of neutron star mergers, from the most recent to the earliest.</p>
     </div>
 
     <div class="card" style="padding-bottom:30px">
-    <h2 class="section-title">Highlight Figures</h2>
-    <p style="font-size:14px;color:var(--muted);margin:-6px 0 0">Select a figure to enlarge it or a topic to read about the research on the Home page.</p>
     <div class="pgrid">
       <!-- 1 -->
       <article class="pcard">
-        <button class="fig-btn" type="button" data-full="./figs/fig1_3flavor.png" data-caption="Neutrino and antineutrino number densities at different distances from the rotation axis of a neutron star merger remnant.">
-          <img src="./figs/fig1_3flavor.png" alt="Neutrino and antineutrino number densities at different distances from the rotation axis of a neutron star merger remnant." loading="eager" fetchpriority="low" onload="this.parentNode.classList.remove('missing')" onerror="this.parentNode.classList.add('missing')">
+        <button class="fig-btn" type="button" data-full="./figs/fig1_3flavor.png" data-caption="Neutrino and antineutrino number densities versus distance from the rotation axis of a neutron star merger remnant. Solid curves show the three-neutrino-flavor model with muons and dashed curves the two-neutrino-flavor model without muons.">
+          <img src="./figs/fig1_3flavor.png" alt="Neutrino and antineutrino number densities versus distance from the rotation axis of a neutron star merger remnant. Solid curves show the three-neutrino-flavor model with muons and dashed curves the two-neutrino-flavor model without muons." loading="eager" fetchpriority="low" onload="this.parentNode.classList.remove('missing')" onerror="this.parentNode.classList.add('missing')">
           <span class="fig-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
           <span class="fig-missing">Figure not found<code>figs/fig1_3flavor.png</code></span>
         </button>
         <div class="pbody">
           <div class="venue">arXiv preprint <span>· 2026</span></div>
-          <h3 class="ptitle">Three-flavor neutrino Boltzmann transport and flavor instabilities in long-lived neutron-star merger remnants</h3>
+          <h2 class="ptitle">Three-flavor neutrino Boltzmann transport and flavor instabilities in long-lived neutron-star merger remnants</h2>
           <p class="authors"><b>Ng, H. H. Y.</b>, Liu, J., Offermans, A., Yamada, S., Most, E. R., &amp; Rezzolla, L.</p>
-          <p class="summary">Many simulations treat muon and tau neutrinos as identical. We used Boltzmann transport to track all three flavors separately to map where small disturbances could grow and change neutrino flavor after a neutron star merger. Including muons suppressed fast flavor instabilities involving muon neutrinos and shifted the electron–tau instability toward denser parts of the disk. Collisions could still drive instabilities in all three flavor pairs. In local quantum simulations, two unstable pairs could even drive growth in the third, initially stable pair.</p>
+          <p class="summary">We combine general-relativistic three-flavor Boltzmann neutrino transport with quantum kinetic calculations to uncover how muons reshape collective neutrino flavor conversion in neutron-star merger remnants. We reveal widespread collisional flavor instabilities and a fundamentally different distribution of fast flavor instabilities. Our results demonstrate that nonlinear coupling between all three flavors and collisional repopulation are essential for predicting the outcome of neutrino flavor conversion in BNS mergers.</p>
           <div class="pills"><a class="pill nu" href="#neutrinos">Neutrino &amp; Astroparticle Physics</a><a class="pill nr" href="#numerical-relativity">Numerical Relativity &amp; Gravitational Waves</a></div>
           <div class="plinks">
             <a class="btn-sm" href="https://arxiv.org/abs/2610.36486" target="_blank" rel="noopener">arXiv:2610.36486 ↗</a>
@@ -660,9 +655,9 @@
         </button>
         <div class="pbody">
           <div class="venue">Astrophysical Journal Letters <span>· 1010, L42 · 2026</span></div>
-          <h3 class="ptitle">Spinning Down Neutron-star Merger Remnants with the Tayler–Spruit Dynamo: Global Simulations Reveal the Formation of Massive Disks and Neutron-rich Ejecta</h3>
+          <h2 class="ptitle">Spinning Down Neutron-star Merger Remnants with the Tayler–Spruit Dynamo: Global Simulations Reveal the Formation of Massive Disks and Neutron-rich Ejecta</h2>
           <p class="authors"><b>Ng, H. H. Y.</b>, &amp; Most, E. R.</p>
-          <p class="summary">How can a magnetic field generated deep inside a neutron star reshape the disk around it? We simulated a merger remnant with and without a model of the Tayler–Spruit dynamo. With the dynamo, magnetic stresses carried angular momentum outward and brought the core closer to uniform rotation within a few hundred milliseconds. By the end, the disk contained an extra 0.07 solar masses and had expelled more neutron-rich matter. This could strengthen the red component of a kilonova.</p>
+          <p class="summary">We present the first global simulations of a neutron-star merger remnant incorporating the Tayler–Spruit dynamo, revealing an efficient mechanism for angular momentum transport in regions inaccessible to the magnetorotational instability. Within hundreds of milliseconds, the dynamo drives the remnant core toward uniform rotation, producing a substantially more massive accretion disk and more neutron-rich ejecta, with important implications for black-hole formation and kilonova emission.</p>
           <div class="pills"><a class="pill mhd" href="#magnetohydrodynamics">Magnetohydrodynamics &amp; Relativistic Plasmas</a><a class="pill nuc" href="#nucleosynthesis">Nucleosynthesis &amp; Kilonovae</a></div>
           <div class="plinks">
             <a class="btn-sm" href="https://doi.org/10.3847/2041-8213/aeac1b" target="_blank" rel="noopener">ApJL 1010, L42 ↗</a>
@@ -680,9 +675,9 @@
         </button>
         <div class="pbody">
           <div class="venue">Astrophysical Journal Letters <span>· 1008, L40 · 2026</span></div>
-          <h3 class="ptitle">The Initial Spin Matters: The Impact of Rapid Rotation on Magnetic-field Amplification at Merger</h3>
+          <h2 class="ptitle">The Initial Spin Matters: The Impact of Rapid Rotation on Magnetic-field Amplification at Merger</h2>
           <p class="authors"><b>Ng, H. H. Y.</b>, Jiang, J.-L., &amp; Rezzolla, L.</p>
-          <p class="summary">We simulated four neutron star binaries with different spins, resolving the collision on a grid as fine as 35 meters. When both stars spun against their orbit, they collided over a wider area. Shocks exposed strong magnetic fields, and vortices from the Kelvin–Helmholtz instability stretched and amplified them. A few milliseconds later, this system held about five times as much electromagnetic energy as its counterpart with both spins aligned with the orbit. All four cases reached nearly the same energy split among the field’s three components.</p>
+          <p class="summary">Through the first systematic investigation of stellar spin and magnetic-field amplification at merger, using simulations with a spatial resolution of 35 meters, we reveal that rapid rotation profoundly influences the development of the Kelvin–Helmholtz instability. Different spin orientations produce up to a fivefold difference in electromagnetic energy. Remarkably, all configurations converge to the same energy partition among the three magnetic-field components, suggesting a universal feature of merger-driven turbulence.</p>
           <div class="pills"><a class="pill mhd" href="#magnetohydrodynamics">Magnetohydrodynamics &amp; Relativistic Plasmas</a><a class="pill nr" href="#numerical-relativity">Numerical Relativity &amp; Gravitational Waves</a></div>
           <div class="plinks">
             <a class="btn-sm" href="https://doi.org/10.3847/2041-8213/ae9601" target="_blank" rel="noopener">ApJL 1008, L40 ↗</a>
@@ -693,16 +688,16 @@
 
       <!-- 4 -->
       <article class="pcard">
-        <button class="fig-btn" type="button" data-full="./figs/fig4_muon.png" data-caption="A slice through two merging neutron stars shows temperature on the left and the muon fraction on the right. Cyan lines trace equal density.">
-          <img src="./figs/fig4_muon.png" alt="A slice through two merging neutron stars shows temperature on the left and the muon fraction on the right. Cyan lines trace equal density." loading="eager" fetchpriority="low" onload="this.parentNode.classList.remove('missing')" onerror="this.parentNode.classList.add('missing')">
+        <button class="fig-btn" type="button" data-full="./figs/fig4_muon.png" data-caption="In this three-neutrino-flavor simulation with muons, the left half shows temperature and the right half shows the muon fraction as two neutron stars merge. Cyan lines are density contours.">
+          <img src="./figs/fig4_muon.png" alt="In this three-neutrino-flavor simulation with muons, the left half shows temperature and the right half shows the muon fraction as two neutron stars merge. Cyan lines are density contours." loading="eager" fetchpriority="low" onload="this.parentNode.classList.remove('missing')" onerror="this.parentNode.classList.add('missing')">
           <span class="fig-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
           <span class="fig-missing">Figure not found<code>figs/fig4_muon.png</code></span>
         </button>
         <div class="pbody">
           <div class="venue">Astrophysical Journal Letters <span>· 985, L36 · 2025</span></div>
-          <h3 class="ptitle">Accurate Muonic Interactions in Neutron Star Mergers and Impact on Heavy-element Nucleosynthesis</h3>
+          <h2 class="ptitle">Accurate Muonic Interactions in Neutron Star Mergers and Impact on Heavy-element Nucleosynthesis</h2>
           <p class="authors"><b>Ng, H. H. Y.</b>, Musolino, C., Tootle, S. D., &amp; Rezzolla, L.</p>
-          <p class="summary">Including muons, the heavier relatives of electrons, roughly halved the mass ejected in our neutron star merger simulations. By tracking muon neutrinos and antineutrinos separately, we found that muon reactions cooled the remnant more rapidly just after merger and left the escaping matter richer in neutrons. How that changed the mix of heavy elements depended on how easily the stellar matter compressed. The relative abundance of lanthanides roughly doubled in the softer model (SFHo) and fell by about 10% in the stiffer model (DD2).</p>
+          <p class="summary">We present the first binary neutron-star merger simulations combining three-flavor neutrino transport with detailed muonic weak interactions. We demonstrate that muonization accelerates remnant cooling and produces more neutron-rich ejecta, significantly altering the synthesis of heavy elements. For the softer nuclear equation of state considered, muonic interactions approximately double the relative abundance of lanthanides while suppressing the overproduction of light r-process elements, bringing theoretical predictions closer to the Solar System abundance pattern.</p>
           <div class="pills"><a class="pill nu" href="#neutrinos">Neutrino &amp; Astroparticle Physics</a><a class="pill nuc" href="#nucleosynthesis">Nucleosynthesis &amp; Kilonovae</a></div>
           <div class="plinks">
             <a class="btn-sm" href="https://doi.org/10.3847/2041-8213/add324" target="_blank" rel="noopener">ApJL 985, L36 ↗</a>
@@ -744,19 +739,19 @@
 
     <section class="card teaching-card">
       <h2 class="section-title">The Chinese University of Hong Kong</h2>
-      <p class="role">Teaching Assistant · Undergraduate Physics</p>
+      <p class="role">Teaching Assistant</p>
       <ul class="courses">
         <li class="course">
           <div>
             <h3>Relativity</h3>
-            <small>PHYS4460</small>
+            <small>Undergraduate Physics · PHYS4460</small>
           </div>
           <div class="terms"><span>Jan – May 2021</span><span>Jan – May 2020</span></div>
         </li>
         <li class="course">
           <div>
             <h3>Statistical Mechanics</h3>
-            <small>PHYS4031</small>
+            <small>Undergraduate Physics · PHYS4031</small>
           </div>
           <div class="terms"><span>Sep – Dec 2020</span><span>Sep – Dec 2019</span></div>
         </li>
@@ -1387,13 +1382,13 @@
 
   /* ---------- NSBH: a disruptive merger with a bound disk and polar jets ---------- */
   // Keep a separate seed so the stars and the original BNS particles never change.
-  var debris=[], debrisRandom=mulberry32(274);
+  var diskParticles=[], diskRandom=mulberry32(274);
   for (var n=0;n<640;n++){
-    var position=debrisRandom(), orbitRadius=.045+.69*position*position;
-    debris.push({
+    var position=diskRandom(), orbitRadius=.045+.69*position*position;
+    diskParticles.push({
       u:position, target:orbitRadius, omega:2.5*Math.pow(.43/Math.max(.21,orbitRadius),1.5),
-      scatter:debrisRandom()-.5, height:debrisRandom()-.5,
-      size:.035+.055*debrisRandom()
+      scatter:diskRandom()-.5, height:diskRandom()-.5,
+      size:.035+.055*diskRandom()
     });
   }
 
@@ -1449,8 +1444,8 @@
     // The inner stream plunges into the hole. Material with more angular
     // momentum trails behind the core and wraps into a differentially rotating disk.
     if (stretch>0){
-      for (var i=0;i<debris.length;i++){
-        var d=debris[i], u=d.u;
+      for (var i=0;i<diskParticles.length;i++){
+        var d=diskParticles[i], u=d.u;
         var r=separation+(d.target-separation)*stretch+.045*d.scatter;
         var a=phi+(1.4-6*u)*stretch*stretch+.13*d.scatter+winding*d.omega;
         // Schematic inward drift: the inner orbits drain first. As r shrinks,
@@ -1478,8 +1473,8 @@
                coreRadius,Math.atan2(dy,dx),2.8*stretch);
       }
       if (stretch>0){
-        for (var j=0;j<debris.length;j++){
-          var particle=debris[j];
+        for (var j=0;j<diskParticles.length;j++){
+          var particle=diskParticles[j];
           if (particle.front!==(layer===1) || particle.alpha<=0) continue;
           var size=particle.size*S;
           ctx.globalAlpha=particle.alpha;
