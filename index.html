@@ -1308,7 +1308,10 @@
   }
 
   function drawRemnant(t,time){
-    var vis = sstep(.385,.45,t)*(1-sstep(.70,.93,t)); if (vis < .002) return;
+    // The magnetized star forms at contact, before the torus brightens.
+    var hmns = t < .36 ? 0 : 1-sstep(.498,.515,t);
+    var vis = sstep(.385,.45,t)*(1-sstep(.70,.93,t));
+    if (!hmns && vis < .002) return;
     ctx.save(); ctx.translate(cx,cy); ctx.rotate(ROT); ctx.globalCompositeOperation='lighter';
     // accretion torus in the tilted orbital plane
     ctx.save(); ctx.scale(1,cI);
@@ -1332,10 +1335,7 @@
     var pulse=1+.06*Math.sin(time*9), rc=S*.32*pulse, gc=ctx.createRadialGradient(0,0,0,0,0,rc);
     gc.addColorStop(0,'rgba(255,255,255,'+(.95*vis)+')'); gc.addColorStop(.3,'rgba(190,215,255,'+(.55*vis)+')'); gc.addColorStop(1,'rgba(120,160,255,0)');
     ctx.fillStyle=gc; ctx.beginPath(); ctx.arc(0,0,rc,0,TAU); ctx.fill();
-    // Resolve the hot, oblate HMNS as the merger flash clears. Blend back
-    // to the original central engine before the first jet appears.
-    var hmns = sstep(.385,.412,t)*(1-sstep(.498,.515,t));
-    if (hmns > 0) drawHMNS(hmns,time);
+    if (hmns > 0) drawHMNS(hmns,time,sstep(.36,.374,t));
     // poloidal magnetic loops
     ctx.lineWidth=1.3; ctx.strokeStyle='rgba(180,140,255,'+(.3*vis*(1-hmns))+')';
     for (var m=0;m<4;m++){
@@ -1346,11 +1346,13 @@
   }
 
   // In the remnant's tilted frame, the spin axis points up.
-  function drawHMNS(alpha,time){
+  function drawHMNS(alpha,time,formation){
     var spin = time*5;
     var r = S*.186*(1+.025*Math.sin(time*9));
     var rx = r*(1+.06*Math.cos(2*spin)), ry = r*.85;
     ctx.save();
+    var size = .8 + .2*formation;
+    ctx.scale(size,size);
     var halo = ctx.createRadialGradient(0,0,ry,0,0,r*2.8);
     halo.addColorStop(0,'rgba(100,205,255,.72)');
     halo.addColorStop(.38,'rgba(68,138,255,.26)');
@@ -1365,7 +1367,7 @@
     ctx.rotate(.13*Math.sin(spin));
     ctx.lineCap='round';
     for (var i=0; i<4; i++){
-      var reach=S*(.34+i*.205)*(.77+.23*alpha)*(1+.025*Math.sin(time*6-i*.7));
+      var reach=S*(.34+i*.205)*(.77+.23*alpha)*(.63+.37*formation)*(1+.025*Math.sin(time*6-i*.7));
       var foot=Math.asin(Math.sqrt(ry/reach));
       ctx.beginPath();
       for (var side=-1; side<=1; side+=2){
@@ -1696,8 +1698,13 @@
         ctx.drawImage(bg,0,0,W,H);
       }
     } else {
-      drawGW(t); drawInspiral(t); drawEjecta(t); drawRemnant(t,time); drawWinds(t,time);
-      drawKilonova(t,time); drawJets(t,time); drawFlash(t);
+      drawGW(t); drawInspiral(t); drawEjecta(t);
+      // Keep the newborn star visible through the collision flash.
+      var merging = t >= .36 && t < .43;
+      if (merging) drawFlash(t);
+      drawRemnant(t,time); drawWinds(t,time);
+      drawKilonova(t,time); drawJets(t,time);
+      if (!merging) drawFlash(t);
     }
     ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
   }
