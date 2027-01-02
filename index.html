@@ -1762,14 +1762,20 @@
 
   function cycleProgress(seconds){
     if (mode===modes.bbh) return (seconds/mode.duration)%1;
-    // Extend only the BNS remnant and NSBH accretion phases. Rotation and
-    // particle motion keep running on the uninterrupted animation clock.
+    // Stretch the phase clock independently of rotation and particle motion.
     var bns=mode===modes.bns;
     var extra=(bns ? 1.5 : 2)*SPEED;
+    var collapseExtra=bns ? .15*SPEED : 0;
     var start=(bns ? bnsPhases[2][0] : nsbhPhases[3][0])*mode.duration;
     var end=(bns ? collapseStart : .97)*mode.duration;
-    var local=seconds%(mode.duration+extra);
-    return (local-extra*clamp((local-start)/(end+extra-start),0,1))/mode.duration;
+    var local=seconds%(mode.duration+extra+collapseExtra);
+    local-=extra*clamp((local-start)/(end+extra-start),0,1);
+    if (bns){
+      // Spread the same contraction over 0.15 more seconds of playback.
+      var span=(collapseEnd-collapseStart)*mode.duration;
+      local-=collapseExtra*clamp((local-end)/(span+collapseExtra),0,1);
+    }
+    return local/mode.duration;
   }
 
   function frame(now){
