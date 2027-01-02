@@ -516,7 +516,7 @@
         (the canvas script detects the missing canvas and simply does nothing; you may also delete
         the .hero-controls block, or keep the Pause/Play button — it will control the video).
       -->
-      <canvas id="merger-canvas" aria-label="Animated binary neutron star merger: inspiral, merger, remnant, gamma-ray burst and kilonova" role="img"></canvas>
+      <canvas id="merger-canvas" aria-label="Animated binary neutron star merger: inspiral, merger, a magnetized neutron star collapsing to a black hole with an accretion disk, gamma-ray burst and kilonova" role="img"></canvas>
       <div class="hero-scrim"></div>
       <div class="merger-picker">
         <select id="merger-type" aria-label="Merger animation" aria-controls="merger-canvas" autocomplete="off">
@@ -1013,7 +1013,8 @@
    HERO: Binary mergers (canvas, 0.7x speed)
    BNS phases (normalized loop time t in [0,1)):
      0.00–0.36 Inspiral & GW emission | 0.36–0.43 Merger & dynamical ejecta
-     0.43–0.52 Remnant & winds | 0.52–0.66 Gamma-ray burst | 0.66–1.00 r-process & kilonova
+     0.43–0.465 Remnant & winds | 0.465–0.52 Collapse & accretion
+     0.52–0.66 Gamma-ray burst | 0.66–1.00 r-process & kilonova
    ===================================================================== */
 (function(){
   'use strict';
@@ -1043,10 +1044,12 @@
 
   var SPEED = 0.7;
   var TAU = Math.PI * 2;
+  var collapseStart=.465, collapseEnd=.48;
   var bnsPhases = [
     [0.00, 'Inspiral & Gravitational-Wave Emission', '#60a5fa'],
     [0.36, 'Merger & Dynamical Ejecta',              '#f8fafc'],
     [0.43, 'Post-Merger Remnant & Winds',            '#f472b6'],
+    [collapseStart, 'Black Hole Formation & Accretion', '#fbbf24'],
     [0.52, 'Gamma-Ray Burst',                        '#fbbf24'],
     [0.66, 'r-process & Kilonova',                   '#7dd3fc']
   ];
@@ -1307,11 +1310,11 @@
     ctx.globalAlpha=1;
   }
 
-  function drawRemnant(t,time){
+  function drawRemnant(t,time,collapse){
     // The magnetized star forms at contact, before the torus brightens.
-    var hmns = t < .36 ? 0 : 1-sstep(.498,.515,t);
-    var vis = sstep(.385,.45,t)*(1-sstep(.70,.93,t));
-    if (!hmns && vis < .002) return;
+    if (t < .36 || collapse >= 1) return;
+    var hmns = 1-collapse;
+    var vis = sstep(.385,.45,t)*hmns;
     ctx.save(); ctx.translate(cx,cy); ctx.rotate(ROT); ctx.globalCompositeOperation='lighter';
     // accretion torus in the tilted orbital plane
     ctx.save(); ctx.scale(1,cI);
@@ -1335,13 +1338,7 @@
     var pulse=1+.06*Math.sin(time*9), rc=S*.32*pulse, gc=ctx.createRadialGradient(0,0,0,0,0,rc);
     gc.addColorStop(0,'rgba(255,255,255,'+(.95*vis)+')'); gc.addColorStop(.3,'rgba(190,215,255,'+(.55*vis)+')'); gc.addColorStop(1,'rgba(120,160,255,0)');
     ctx.fillStyle=gc; ctx.beginPath(); ctx.arc(0,0,rc,0,TAU); ctx.fill();
-    if (hmns > 0) drawHMNS(hmns,time,sstep(.36,.374,t));
-    // poloidal magnetic loops
-    ctx.lineWidth=1.3; ctx.strokeStyle='rgba(180,140,255,'+(.3*vis*(1-hmns))+')';
-    for (var m=0;m<4;m++){
-      var w=S*(.18+.05*m)*Math.cos(time*1.5+m*TAU/4);
-      ctx.beginPath(); ctx.ellipse(w*.9,0,Math.abs(w)+.5,S*(.28+.06*m),0,0,TAU); ctx.stroke();
-    }
+    drawHMNS(hmns,time,sstep(.36,.374,t));
     ctx.restore();
   }
 
@@ -1351,7 +1348,8 @@
     var r = S*.186*(1+.025*Math.sin(time*9));
     var rx = r*(1+.06*Math.cos(2*spin)), ry = r*.85;
     ctx.save();
-    var size = .8 + .2*formation;
+    // The surface and its field contract together during collapse.
+    var size = (.8 + .2*formation)*(.46+.54*alpha);
     ctx.scale(size,size);
     var halo = ctx.createRadialGradient(0,0,ry,0,0,r*2.8);
     halo.addColorStop(0,'rgba(100,205,255,.72)');
@@ -1400,6 +1398,30 @@
     surface.addColorStop(1,'#e7fcff');
     ctx.fillStyle=surface;
     ctx.beginPath(); ctx.arc(0,0,1,0,TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  // Bound matter keeps orbiting after the HMNS surface disappears.
+  function drawBNSDisk(t,time,engine){
+    var age=(t-collapseStart)*modes.bns.duration;
+    var drain=sstep(collapseEnd,.66,t);
+    drawAccretionDisk(cx,cy,engine*(.8-.43*drain),time,drain);
+
+    // For inward drift proportional to r^(-1/2), r^(3/2) falls linearly.
+    // Integrate the Keplerian angular speed along each infalling trajectory.
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    for (var i=0;i<diskParticles.length;i++){
+      var d=diskParticles[i], start=.21+.56*d.u;
+      var initial=Math.pow(start,1.5), remaining=initial-.105*age;
+      if (remaining<=.06) continue;
+      var r=Math.pow(remaining,2/3);
+      var a=TAU*d.scatter+7*Math.log(initial/remaining);
+      proj(r*Math.cos(a),r*Math.sin(a),.055*d.height);
+      var size=d.size*S;
+      ctx.globalAlpha=engine*(.36-.18*d.u)*sstep(.155,.21,r);
+      ctx.drawImage(r<.42?DOT_GOLD:DOT_EJ,cx+P.sx*S-size/2,cy+P.sy*S-size/2,size,size);
+    }
     ctx.restore();
   }
 
@@ -1702,9 +1724,32 @@
       // Keep the newborn star visible through the collision flash.
       var merging = t >= .36 && t < .43;
       if (merging) drawFlash(t);
-      drawRemnant(t,time); drawWinds(t,time);
-      drawKilonova(t,time); drawJets(t,time);
+      var collapse=sstep(collapseStart,collapseEnd,t);
+      var engine=collapse*(1-sstep(.65,.68,t));
+      drawRemnant(t,time,collapse);
+      if (engine>0) drawBNSDisk(t,time,engine);
+      drawWinds(t,time);
       if (!merging) drawFlash(t);
+      // The ejecta obscure the disk and shadow as the kilonova brightens.
+      var shadow=S*(.14*collapse+.012*sstep(collapseEnd,.66,t));
+      if (engine>0){
+        ctx.save();
+        ctx.globalAlpha=engine;
+        drawBlackHole(cx,cy,shadow,ROT,0);
+        ctx.restore();
+      }
+      drawKilonova(t,time);
+      // Start both jets outside the shadow, keeping the central silhouette dark.
+      if (engine>0 && t>.515){
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0,0,W,H);
+        ctx.moveTo(cx+shadow*engine,cy);
+        ctx.arc(cx,cy,shadow*engine,0,TAU);
+        ctx.clip('evenodd');
+        drawJets(t,time);
+        ctx.restore();
+      } else drawJets(t,time);
     }
     ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
   }
