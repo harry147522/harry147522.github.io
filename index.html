@@ -1331,11 +1331,11 @@
     }
     // bar-deformed hypermassive neutron star
     ctx.rotate(time*5);
-    var gb=ctx.createRadialGradient(0,0,0,0,0,S*.15);
+    var gb=ctx.createRadialGradient(0,0,0,0,0,S*.113);
     gb.addColorStop(0,'rgba(255,255,255,'+vis+')'); gb.addColorStop(1,'rgba(180,210,255,0)');
-    ctx.fillStyle=gb; ctx.beginPath(); ctx.ellipse(0,0,S*.15,S*.095,0,0,TAU); ctx.fill();
+    ctx.fillStyle=gb; ctx.beginPath(); ctx.ellipse(0,0,S*.113,S*.072,0,0,TAU); ctx.fill();
     ctx.restore();
-    var pulse=1+.06*Math.sin(time*9), rc=S*.32*pulse, gc=ctx.createRadialGradient(0,0,0,0,0,rc);
+    var pulse=1+.06*Math.sin(time*9), rc=S*.24*pulse, gc=ctx.createRadialGradient(0,0,0,0,0,rc);
     gc.addColorStop(0,'rgba(255,255,255,'+(.95*vis)+')'); gc.addColorStop(.3,'rgba(190,215,255,'+(.55*vis)+')'); gc.addColorStop(1,'rgba(120,160,255,0)');
     ctx.fillStyle=gc; ctx.beginPath(); ctx.arc(0,0,rc,0,TAU); ctx.fill();
     drawHMNS(hmns,time,sstep(.36,.374,t));
@@ -1345,7 +1345,7 @@
   // In the remnant's tilted frame, the spin axis points up.
   function drawHMNS(alpha,time,formation){
     var spin = time*5;
-    var r = S*.186*(1+.025*Math.sin(time*9));
+    var r = S*.14*(1+.025*Math.sin(time*9));
     var rx = r*(1+.06*Math.cos(2*spin)), ry = r*.85;
     ctx.save();
     // The surface and its field contract together during collapse.
@@ -1731,7 +1731,7 @@
       drawWinds(t,time);
       if (!merging) drawFlash(t);
       // The ejecta obscure the disk and shadow as the kilonova brightens.
-      var shadow=S*(.14*collapse+.012*sstep(collapseEnd,.66,t));
+      var shadow=S*(.085*collapse+.007*sstep(collapseEnd,.66,t));
       if (engine>0){
         ctx.save();
         ctx.globalAlpha=engine;
@@ -1761,9 +1761,13 @@
   window.addEventListener('routechange', function(){ needResize=true; });
 
   function cycleProgress(seconds){
-    if (mode!==modes.nsbh) return (seconds/mode.duration)%1;
-    // Stretch only the shared accretion and burst stage by two playback seconds.
-    var extra=2*SPEED, start=nsbhPhases[3][0]*mode.duration, end=.97*mode.duration;
+    if (mode===modes.bbh) return (seconds/mode.duration)%1;
+    // Extend only the BNS remnant and NSBH accretion phases. Rotation and
+    // particle motion keep running on the uninterrupted animation clock.
+    var bns=mode===modes.bns;
+    var extra=(bns ? 1.5 : 2)*SPEED;
+    var start=(bns ? bnsPhases[2][0] : nsbhPhases[3][0])*mode.duration;
+    var end=(bns ? collapseStart : .97)*mode.duration;
     var local=seconds%(mode.duration+extra);
     return (local-extra*clamp((local-start)/(end+extra-start),0,1))/mode.duration;
   }
